@@ -27,7 +27,7 @@ const Hero = () => {
             <div className="absolute bottom-20 right-4 sm:right-10 w-64 sm:w-96 h-64 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
 
             <div className="max-w-7xl mx-auto text-center relative w-full">
-                <div className="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center relative">
+                <div className="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-2 text-center lg:text-left gap-6 sm:gap-8 lg:gap-12 items-center relative">
                     <div>
                         <div className="inline-flex items-center space-x-2 px-3 sm:px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full mb-4 sm:mb-6 animate-in slide-in-from-bottom duration-700">
                             <Sparkles className="w-4 h-4 text-blue-400"/>
@@ -57,8 +57,10 @@ const Hero = () => {
                                 <span>Start Coding Free</span>
                                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300" />
                             </button>
-                            <button className="group w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white/5 backdrop-blur-sm rounded-lg font-semibold text-sm sm:text-base transition-all duration-300 hover:scale-102 flex items-center justify-center space-x-2">
-                                <div><Play /></div>
+                            <button className="group w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white/5 backdrop-blur-sm border-white/10 rounded-lg font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-white/10 flex items-center justify-center space-x-2">
+                                <div className="p-2 bg-white/10 rounded-full group-hover:bg-white/20 duration-300 transition-colors">
+                                    <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
+                                </div>
                                 <span>Watch Demo</span>
                             </button>
                         </div>
@@ -116,7 +118,21 @@ const Hero = () => {
 
                                     {/* Code content */}
                                     <div className="relative overflow-hidden flex-grow">
-                                        <SyntaxHighlighter language="javascript" style={nightOwl} customStyle={{ margin: 0, borderRadius: "8px", fontSize: "11px", lineHeight: "1.4", height: "100%", border: "1px solid #3c3c3c" }}>
+                                        <SyntaxHighlighter
+                                            language="javascript"
+                                            style={nightOwl}
+                                            customStyle={{
+                                                textAlign: "left",
+                                                margin: 0,
+                                                borderRadius: "8px",
+                                                fontSize: "11px",
+                                                lineHeight: "1.4",
+                                                height: "100%",
+                                                border: "1px solid #3c3c3c",
+                                                wordWrap: "break-word",
+                                                whiteSpace: "pre-wrap"
+                                            }}
+                                        >
                                             {codeExamples[activeTab]}
                                         </SyntaxHighlighter>
                                     </div>
